@@ -1346,16 +1346,6 @@ The project has been tested using:
  
 ---
  
-# 📄 License
- 
-This project is licensed under the **MIT License**.
- 
----
- 
-# 👨‍💻 Author
- 
-## RakeshReddy M
- 
-**Python Developer**
+
  
  
