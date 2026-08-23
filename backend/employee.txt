@@ -1,0 +1,316 @@
+# ABC Technologies Pvt. Ltd.
+
+## Employee Handbook 2026
+
+### 1. Introduction
+
+Welcome to ABC Technologies Pvt. Ltd. We are committed to creating an inclusive, innovative, and productive workplace where employees can grow professionally while maintaining a healthy work-life balance. This handbook explains company policies, employee benefits, workplace expectations, security practices, leave policies, onboarding procedures, and other important guidelines.
+
+Employees are expected to read this handbook carefully and comply with all company policies. Any updates to this handbook will be communicated through official company email.
+
+---
+
+# 2. Company Vision
+
+Our vision is to become a global technology leader by delivering innovative software solutions powered by Artificial Intelligence, Cloud Computing, and Data Analytics.
+
+---
+
+# 3. Company Mission
+
+Our mission is to build reliable, scalable, and secure digital products while encouraging innovation, teamwork, integrity, and continuous learning.
+
+---
+
+# 4. Working Hours
+
+The standard working schedule is Monday through Friday.
+
+Working Hours:
+
+* Start Time: 9:30 AM
+* End Time: 6:30 PM
+* Lunch Break: 1:00 PM to 2:00 PM
+* Tea Break: 15 minutes in the morning and afternoon.
+
+Employees are expected to log in before 9:30 AM.
+
+Late login exceeding 15 minutes more than three times in a month may result in attendance review.
+
+---
+
+# 5. Hybrid Work Policy
+
+Employees are allowed to work from home for up to three days per week with manager approval.
+
+Work-from-home employees must:
+
+* Maintain internet connectivity.
+* Attend all meetings.
+* Be available during office hours.
+* Update daily work status.
+
+---
+
+# 6. Leave Policy
+
+Employees receive the following leave every calendar year:
+
+Annual Leave:
+
+* 24 Paid Leave Days
+
+Casual Leave:
+
+* 10 Days
+
+Sick Leave:
+
+* 12 Days
+
+Maternity Leave:
+
+* 26 Weeks
+
+Paternity Leave:
+
+* 15 Days
+
+Bereavement Leave:
+
+* 5 Days
+
+Marriage Leave:
+
+* 7 Days
+
+Leave requests should be submitted at least three working days before the planned leave whenever possible.
+
+Emergency leave should be reported to the reporting manager within one hour of office start time.
+
+Unused annual leave up to 10 days can be carried forward to the next year.
+
+---
+
+# 7. Attendance Policy
+
+Employees should maintain at least 95% attendance.
+
+Continuous absence without notification for three consecutive working days will be treated as job abandonment unless approved by HR.
+
+---
+
+# 8. Notice Period
+
+The standard notice period is 60 calendar days.
+
+Employees may request an early release, subject to manager approval and project requirements.
+
+The company may waive part of the notice period depending on business needs.
+
+---
+
+# 9. Probation Period
+
+Every newly hired employee serves a probation period of six months.
+
+Performance reviews are conducted at the end of the third month and sixth month.
+
+Successful completion of probation results in permanent employment.
+
+---
+
+# 10. Salary
+
+Salary is credited on the last working day of every month.
+
+Salary slips are available through the employee self-service portal.
+
+Employees should report payroll discrepancies within five business days.
+
+---
+
+# 11. Performance Evaluation
+
+Performance reviews occur twice every year.
+
+Evaluation criteria include:
+
+* Technical skills
+* Problem solving
+* Communication
+* Team collaboration
+* Innovation
+* Customer satisfaction
+* Project delivery
+* Learning initiatives
+
+Outstanding performers may receive promotions, bonuses, or additional responsibilities.
+
+---
+
+# 12. Code of Conduct
+
+Employees shall:
+
+* Treat everyone respectfully.
+* Maintain professional behavior.
+* Protect confidential information.
+* Follow company policies.
+* Avoid discrimination and harassment.
+* Report ethical violations.
+
+---
+
+# 13. Information Security Policy
+
+Employees must:
+
+* Use strong passwords.
+* Enable multi-factor authentication.
+* Lock computers when away.
+* Avoid sharing credentials.
+* Store sensitive information only in approved systems.
+* Report suspicious emails immediately.
+
+Unauthorized sharing of company data may result in disciplinary action.
+
+---
+
+# 14. Acceptable Use Policy
+
+Company laptops should only be used for official business.
+
+Employees shall not:
+
+* Install unauthorized software.
+* Access illegal websites.
+* Download pirated content.
+* Share confidential source code externally.
+
+---
+
+# 15. Asset Management
+
+Each employee receives:
+
+* Laptop
+* Charger
+* ID Card
+* Access Card
+
+Employees are responsible for maintaining company assets.
+
+Lost equipment must be reported immediately.
+
+---
+
+# 16. Training and Learning
+
+Employees receive access to:
+
+* Online learning platforms
+* Internal technical workshops
+* Leadership development programs
+* AI certification courses
+* Cloud certification reimbursement
+
+Employees are encouraged to complete at least two certifications every year.
+
+---
+
+# 17. Onboarding Process
+
+New employees complete the following steps:
+
+1. Document verification
+2. HR orientation
+3. IT asset allocation
+4. Email account creation
+5. VPN setup
+6. Security awareness training
+7. Team introduction
+8. Project allocation
+9. Initial training
+10. Manager meeting
+
+The onboarding process typically completes within five working days.
+
+---
+
+# 18. Exit Process
+
+Employees leaving the organization must:
+
+* Complete knowledge transfer.
+* Return company assets.
+* Clear IT and HR formalities.
+* Complete exit interview.
+* Submit required documentation.
+
+Final settlement is processed within 30 days after the last working day.
+
+---
+
+# 19. Travel Policy
+
+Employees traveling for official work are eligible for reimbursement.
+
+Covered expenses include:
+
+* Flight tickets
+* Hotel accommodation
+* Local transportation
+* Business meals
+
+Original bills are required for reimbursement.
+
+---
+
+# 20. Medical Insurance
+
+Employees and eligible dependents receive health insurance coverage.
+
+Benefits include:
+
+* Hospitalization
+* Day-care procedures
+* Emergency treatment
+* Annual health checkups
+
+Insurance cards are issued after confirmation of employment.
+
+---
+
+# 21. Employee Benefits
+
+Employees receive:
+
+* Annual bonus based on performance.
+* Provident Fund.
+* Gratuity.
+* Employee referral bonus.
+* Learning reimbursement.
+* Festival bonus.
+* Internet reimbursement for remote employees.
+* Flexible working arrangements.
+
+---
+
+# 22. IT Helpdesk
+
+For technical support, employees should create a helpdesk ticket.
+
+Common support requests include:
+
+* Password reset
+* VPN access
+* Email issues
+* Laptop replacement
+* Software installation
+* Printer access
+
+Average response time is four business hours.
+
+---
+
