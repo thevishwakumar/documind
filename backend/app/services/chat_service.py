@@ -87,7 +87,7 @@ class ChatService:
             role=user_role,
             embedding=embedding[0],
             limit=10,
-            max_distance=0.85
+            max_distance=1.5
         )
 
         documents = results.get(

@@ -1,9 +1,13 @@
 import fitz
+from app.exceptions.validation_exception import ValidationException
 
 
 def extract_pdf_text(file_path: str) -> list[dict]:
     pages = []
-    pdf = fitz.open(file_path)
+    try:
+        pdf = fitz.open(file_path)
+    except Exception as e:
+        raise ValidationException("Invalid or empty PDF file.")
 
     for i, page in enumerate(pdf):
         page_text = page.get_text().strip()
