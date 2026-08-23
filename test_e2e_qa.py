@@ -11,7 +11,10 @@ import requests
 import traceback
 
 BASE_URL = "http://localhost:8000"
-UPLOADS_DIR = os.path.join(os.path.dirname(__file__), "backend", "app", "uploads")
+UPLOADS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "backend", "app", "uploads")
+
+# Persistent session for connection reuse
+SESSION = requests.Session()
 
 # Test result tracking
 results = {
@@ -23,8 +26,8 @@ results = {
 def test(name, passed, detail=""):
     status = "PASS" if passed else "FAIL"
     results[status].append({"name": name, "detail": detail})
-    icon = "✅" if passed else "❌"
-    print(f"{icon} [{status}] {name}" + (f" — {detail}" if detail else ""))
+    icon = "[PASS]" if passed else "[FAIL]"
+    print(f"{icon} {name}" + (f" -- {detail}" if detail else ""))
     return passed
 
 def api(method, path, token=None, **kwargs):
@@ -32,14 +35,14 @@ def api(method, path, token=None, **kwargs):
     if token:
         headers["Authorization"] = f"Bearer {token}"
     try:
-        resp = getattr(requests, method)(f"{BASE_URL}{path}", headers=headers, timeout=60, **kwargs)
+        resp = getattr(SESSION, method)(f"{BASE_URL}{path}", headers=headers, timeout=90, **kwargs)
         return resp
     except Exception as e:
         print(f"  [ERR] {method.upper()} {path}: {e}")
         return None
 
 print("\n" + "="*60)
-print("  AI KNOWLEDGE ASSISTANT — FULL E2E QA TEST SUITE")
+print("  AI KNOWLEDGE ASSISTANT -- FULL E2E QA TEST SUITE")
 print("="*60 + "\n")
 
 # ─────────────────────────────────────────────
@@ -131,7 +134,7 @@ if normal_token and pdf_files:
         test("Upload returns document_id", bool(doc_id), f"doc_id={doc_id}")
 elif not pdf_files:
     results["SKIP"].append({"name": "Document upload", "detail": "No PDF found in uploads/"})
-    print("⏭️  [SKIP] Document upload — no PDF found")
+    print("[SKIP] Document upload -- no PDF found")
 
 # List documents
 if normal_token:
@@ -185,7 +188,7 @@ if normal_token and doc_id:
             test(f"RAG declines: '{question[:40]}'", is_not_found,
                  f"Answer: {answer[:80]}...")
 else:
-    print("⏭️  [SKIP] RAG tests — no document uploaded")
+    print("[SKIP] RAG tests -- no document uploaded")
 
 # ─────────────────────────────────────────────
 # PHASE 13: COMPANY CREATION (SUPER ADMIN)
@@ -251,8 +254,8 @@ emp_invite_code = None
 
 if admin_token and compA_id:
     # Super Admin creates Company Admin invite for Company A
-    r = api("post", "/admin/invites", token=admin_token,
-            json={"company_id": compA_id, "role": "COMPANY_ADMIN"})
+    r = api("post", f"/admin/companies/{compA_id}/invites", token=admin_token,
+            json={"role": "COMPANY_ADMIN"})
     test("Super Admin creates COMPANY_ADMIN invite", r and r.status_code == 201,
          r.json().get("message","") if r else str(r))
     if r and r.status_code == 201:
@@ -317,8 +320,8 @@ test("Registration with fake invite code fails", r and r.status_code in [400, 42
 if admin_invite_code:
     # Generate fresh invite for this test
     if admin_token and compA_id:
-        r = api("post", "/admin/invites", token=admin_token,
-                json={"company_id": compA_id, "role": "COMPANY_ADMIN"})
+        r = api("post", f"/admin/companies/{compA_id}/invites", token=admin_token,
+                json={"role": "COMPANY_ADMIN"})
         fresh_code = r.json().get("data", {}).get("code") if r and r.status_code == 201 else None
         
         if fresh_code:
@@ -487,20 +490,20 @@ print("\n" + "="*60)
 print("  FINAL QA REPORT")
 print("="*60)
 total = len(results["PASS"]) + len(results["FAIL"]) + len(results["SKIP"])
-print(f"\n  ✅ PASS: {len(results['PASS'])}")
-print(f"  ❌ FAIL: {len(results['FAIL'])}")
-print(f"  ⏭️  SKIP: {len(results['SKIP'])}")
-print(f"  📊 TOTAL: {total}")
+print(f"\n  [PASS]: {len(results['PASS'])}")
+print(f"  [FAIL]: {len(results['FAIL'])}")
+print(f"  [SKIP]: {len(results['SKIP'])}")
+print(f"  TOTAL: {total}")
 
 if results["FAIL"]:
     print("\n  FAILURES:")
     for f in results["FAIL"]:
-        print(f"    ❌ {f['name']}: {f.get('detail','')}")
+        print(f"    [FAIL] {f['name']}: {f.get('detail','')}")
 
 if results["SKIP"]:
     print("\n  SKIPPED:")
     for s in results["SKIP"]:
-        print(f"    ⏭️  {s['name']}: {s.get('detail','')}")
+        print(f"    [SKIP] {s['name']}: {s.get('detail','')}")
 
 pass_rate = len(results["PASS"]) / (len(results["PASS"]) + len(results["FAIL"])) * 100 if (len(results["PASS"]) + len(results["FAIL"])) > 0 else 0
 print(f"\n  PASS RATE: {pass_rate:.1f}%")

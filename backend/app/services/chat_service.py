@@ -13,6 +13,29 @@ from app.services.openrouter_service import OpenRouterService
 logger = get_logger(__name__)
 
 
+def _normalize_query(question: str) -> str:
+    """Use simple heuristic normalization for common typos before embedding.
+    Falls back to the original question if expansion isn't needed.
+    This improves recall for natural-language/typo queries without an extra LLM call."""
+    import re
+    # Basic normalization: lowercase, strip extra spaces
+    q = question.strip()
+    # Map common typo patterns to canonical forms
+    typo_corrections = {
+        r'\bskils?\b': 'skills',
+        r'\bqulification\b': 'qualification',
+        r'\bqualifiction\b': 'qualification',
+        r'\bexperiance\b': 'experience',
+        r'\bthay\b': 'they',
+        r'\bwaht\b': 'what',
+        r'\bhe done\b': 'he worked on',
+        r'\bprojects?\s+he\s+done\b': 'projects he worked on',
+    }
+    for pattern, replacement in typo_corrections.items():
+        q = re.sub(pattern, replacement, q, flags=re.IGNORECASE)
+    return q
+
+
 class ChatService:
 
     @staticmethod
@@ -40,13 +63,22 @@ class ChatService:
             current_user.id
         )
 
-        # Generate question embedding
+        # Normalize/correct the query before embedding for better typo resilience
+        normalized_question = _normalize_query(question)
+        if normalized_question != question:
+            logger.info(
+                "Query normalized from '%s' to '%s'",
+                question, normalized_question
+            )
+
+        # Generate question embedding using normalized query
         embedding = EmbeddingService.create(
-            [question]
+            [normalized_question]
         )
 
         user_role = getattr(current_user, "role", "NORMAL_USER")
         user_company_id = getattr(current_user, "company_id", None)
+
 
         # Search and filter relevant document chunks within user's tenant scope
         results = VectorService.search_documents(
